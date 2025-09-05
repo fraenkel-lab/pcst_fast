@@ -15,23 +15,46 @@ The following paper contains details about the algorithm:
 Installation
 ------------
 
-- **Option 1: pip**
+- ## **Option 1: pip**
 
 		pip install pcst_fast
 
 	This may not work for some versions of python on some operating systems.
 
-- **Option 2: manual**
+- ## **Option 2: manual**
 
 	The core C++ library has no dependencies besides a basic build system for C++11.
 	Both g++ and clang are currently supported.
 	The Python wrapper requires a functioning Python build system.
 
 	Clone the repository and compile the python wrapper with the supplied makefile:
-
+	```bash
 	    make pcst_fast_py
-
+	```
 	You can then import the package via `import pcst_fast`.
+    
+	### Linux example
+	1. [install pyenv](https://github.com/pyenv/pyenv)
+
+	2. Install python 3.9.23 
+	```bash
+    pyenv install 3.9.23
+	pyenv global 3.9.23
+	```
+	2. Clone this repository
+	3. cd <REPO_LOCATION>/pcst_fast
+	4. Run make
+	```bash
+	make pcst_fast_py
+	```
+	4. pip install the package
+	```bash
+	pip install -e .
+	```
+	4. confirm:
+	```bash
+	python -m pytest src/test_pcst_fast.py
+	```
 
 Usage
 -----
