@@ -6,8 +6,7 @@ on:
     branches:
       - master
     tags:
-      - '[0-9]+.[0-9]+.[0-9]+'
-
+      - "[0-9]+.[0-9]+.[0-9]+"
 
 jobs:
   build_wheels:
@@ -15,7 +14,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest, macos-13]
+        os:
+          [
+            ubuntu-latest,
+            ubuntu-24.04-arm,
+            windows-latest,
+            macos-latest,
+            macos-15-intel,
+          ]
 
     steps:
       - uses: actions/checkout@v4
