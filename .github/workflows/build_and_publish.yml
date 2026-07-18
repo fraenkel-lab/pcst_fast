@@ -6,8 +6,7 @@ on:
     branches:
       - master
     tags:
-      - '[0-9]+.[0-9]+.[0-9]+'
-
+      - "[0-9]+.[0-9]+.[0-9]+"
 
 jobs:
   build_wheels:
@@ -15,9 +14,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        # ubuntu-24.04-arm: linux aarch64; macos-15-intel: macOS x86_64
-        # (macos-13, the previous Intel runner, was retired by GitHub)
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest, macos-15-intel]
+        os:
+          [
+            ubuntu-latest,
+            ubuntu-24.04-arm,
+            windows-latest,
+            macos-latest,
+            macos-15-intel,
+          ]
 
     steps:
       - uses: actions/checkout@v4
