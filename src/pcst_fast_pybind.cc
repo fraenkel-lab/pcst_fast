@@ -115,10 +115,8 @@ std::pair<py::array_t<int>, py::array_t<int>> pcst_fast(
   return std::make_pair(result_nodes_array, result_edges_array);
 }
 
-PYBIND11_PLUGIN(pcst_fast) {
-  py::module m("pcst_fast", "A fast algorithm for the PCSF problem.");
+PYBIND11_MODULE(pcst_fast, m) {
+  m.doc() = "A fast algorithm for the PCSF problem.";
 
   m.def("pcst_fast", &pcst_fast, "Runs the pcst_fast algorithm.");
-
-  return m.ptr();
 }
